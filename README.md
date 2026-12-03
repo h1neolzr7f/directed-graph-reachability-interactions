@@ -1,5 +1,6 @@
 # Formally Verified Directed-Graph Reachability and Maximum Interaction Count Under Asymmetric Separation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24774528.svg)](https://doi.org/10.5281/zenodo.24774528)
 [![License: CC BY 4.0](https://img.shields.io/badge/Paper%20License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
