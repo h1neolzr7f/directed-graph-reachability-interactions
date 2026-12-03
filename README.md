@@ -1,11 +1,24 @@
 # Formally Verified Directed-Graph Reachability and Maximum Interaction Count Under Asymmetric Separation
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/directed-graph-reachability-interactions/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/directed-graph-reachability-interactions/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24774528.svg)](https://doi.org/10.5281/zenodo.24774528)
 [![License: CC BY 4.0](https://img.shields.io/badge/Paper%20License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
 
 Companion repository and reproducible verification artifact for the formally verified Lean 4 proof **`OMA.solution`** of **`OMA.S_mo_368779.main`** (addressing the finite-vertex formalization of [MathOverflow Question 368779](https://mathoverflow.net/questions/368779) posed by AB\_IM in `lefttosolve2/open-math-agents`).
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_mo_368779.lean`](lean/OMAStatements/S_mo_368779.lean) (third-party frozen statement by `lefttosolve2/open-math-agents benchmark`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main : ∀ (n N : ℕ) (A B : Finset (Fin n)), A.Nonempty → B.Nonempty →
+    A.card = B.card → n ≤ N →
+    ((best A B N = none ↔ ¬ ∃ E, Feasible A B N E) ∧
+      ∀ E ∈ best A B N, Feasible A B N E ∧
+        ∀ F, Feasible A B N F → interactions F ≤ interactions E) := by sorry
+```
 
 ## Main Result
 
@@ -22,6 +35,12 @@ In addition, the accompanying paper proves the exact fixed-vertex combinatorial 
 - Feasibility holds if and only if $n \le N \le n^2 - k(n - k)$ (and fails whenever $A \cap B \neq \emptyset$).
 - Every feasible digraph satisfies $\mathrm{interactions}(E) \le n^2 - k(n - k)$, attained for all feasible $N$ when $k = 1$ and for all $n + 1 \le N \le n^2 - k(n - k)$ when $k \ge 2$.
 - At the critical budget $N = n$ with $k \ge 2$, the optimum drops strictly below $n^2 - k(n - k)$ (with exact value $n^2 - 2n + 3$ when $k = 2$).
+
+## Scope & Methodology Disclosure
+
+- **Catalog Tier**: `literal_note` (Literal Disproof / Technical Note)
+- **Statement Fidelity**: Verifies soundness and optimality of the finite search procedure in OMA.S_mo_368779.main.
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_mo_368779.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Repository Structure
 
@@ -44,7 +63,7 @@ directed-graph-reachability-interactions/
 ├── reports/
 │   ├── verification_report.json        # Stage 1 cryptographic & exhaustive verification report
 │   ├── prior_art_report.json           # Stage 2 primary-source & Crossref verification report
-│   └── review_harness_report.json      # Stage 3 automated review & 100/100 readiness audit
+│   └── review_harness_report.json      # Stage 3 automated review & automated QA report
 ├── Makefile
 ├── CITATION.cff
 ├── LICENSE
